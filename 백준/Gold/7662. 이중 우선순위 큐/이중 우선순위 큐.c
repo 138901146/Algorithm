@@ -104,8 +104,8 @@ int main(void)
 
 		scanf("%d", &k);
 
-		max=(int *)malloc(k*4*sizeof(int));
-		min=(int *)malloc(k*4*sizeof(int));
+		max=(int *)malloc(k*2*sizeof(int));
+		min=(int *)malloc(k*2*sizeof(int));
 		node=(int *)malloc(k*sizeof(int));
 		deleted=(bool *)calloc(k,sizeof(bool));
 		size_max=size_min=1;
