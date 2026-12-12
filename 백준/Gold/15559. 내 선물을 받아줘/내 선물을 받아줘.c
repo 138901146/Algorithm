@@ -33,7 +33,7 @@ int main(void)
 	scanf("%d%d", &N, &M);
 
 	map=(char **)malloc(N*sizeof(char *));
-	parent=(int *)malloc(1048576*sizeof(int));
+	parent=(int *)malloc((N+1<<10)*sizeof(int));
 
 	for(int r=0;r<N;++r)
 	{
