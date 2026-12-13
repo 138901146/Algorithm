@@ -20,7 +20,7 @@ void push(picture node)
 	{
 		int next=index>>1;
 
-		if(pq[next].priority<pq[index].priority)
+		if(pq[index].priority<pq[next].priority)
 			break;
 
 		pq[0]=pq[index];
@@ -39,9 +39,9 @@ picture pop(void)
 
 	while(index<size)
 	{
-		int left=index<<1, right=left|1, next=right<size?pq[left].priority<pq[right].priority?left:right:left<size?left:index;
+		int left=index<<1, right=left|1, next=right<size?pq[left].priority<pq[right].priority?right:left:left<size?left:index;
 
-		if(pq[index].priority<=pq[next].priority)
+		if(pq[next].priority<=pq[index].priority)
 			break;
 
 		picture temp=pq[index];
@@ -62,8 +62,9 @@ int main(void)
 
 	paper=(picture **)malloc((N+1)*sizeof(picture *));
 	range_count=(int *)calloc(N+1,sizeof(int));
+	pq=(picture *)malloc((Q+1)*sizeof(picture));
 
-	for(int i=0;i<Q;++i)
+	while(Q--)
 	{
 		scanf("%d%d%d", &a, &b, &x);
 
@@ -74,10 +75,8 @@ int main(void)
 
 		paper[a][range_count[a]].end=b;
 		paper[a][range_count[a]].color=x;
-		paper[a][range_count[a]++].priority=i;
+		paper[a][range_count[a]++].priority=Q;
 	}
-
-	pq=(picture *)malloc((Q+1)*sizeof(picture));
 
 	for(int i=1;i<=N;++i)
 	{
